@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eye strain coach</title>
+<meta name="claude:search" content="Animated concept demo of a phone eye strain coach. An animated eye walks through blink and distance check, vision screening, strain level, a refresh break and tips by age. Sample values, not a medical test.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef4f5;--ink:#12313a;--iris:#0f7c86;--warn:#b4530a;--card:#fff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1f25;--ink:#e4f1f2;--iris:#48c0c6;--warn:#f0a35c;--card:#15303a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1f25;--ink:#e4f1f2;--iris:#48c0c6;--warn:#f0a35c;--card:#15303a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:20px;text-align:center}
+h1{margin:0;font-size:1.7rem}
+.eye{width:240px;height:130px;margin:24px auto;background:#fff;border:4px solid var(--ink);border-radius:50%;position:relative;overflow:hidden;animation:blink 4s infinite}
+.iris{position:absolute;left:78px;top:19px;width:76px;height:76px;border-radius:50%;background:radial-gradient(#06181c 34%,#0f7c86 36%);animation:look 6s infinite}
+.scan{position:absolute;left:0;right:0;height:3px;background:#f0a35c;animation:scan 2s linear infinite}
+.far .iris{animation:none;transform:scale(.75)}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes look{0%,100%{transform:translateX(0)}30%{transform:translateX(-30px)}65%{transform:translateX(30px)}}
+@keyframes scan{from{top:0}to{top:100%}}
+section{background:var(--card);border-radius:14px;padding:16px;min-height:170px}
+h2{margin:0 0 6px;font-size:1.2rem}
+meter{width:100%;height:18px}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--iris);background:var(--card);color:var(--ink);margin:10px 4px}
+small{display:block;color:var(--warn);margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main>
+<h1>Eye strain coach</h1>
+<div class="eye" id="eye" role="img" aria-label="Animated eye"><div class="iris"></div><div class="scan" id="scan"></div></div>
+<section aria-live="polite"><h2 id="t"></h2><div id="d"></div></section>
+<label>Age <select id="age"><option value="0">5–17</option><option value="1" selected>18–39</option><option value="2">40–60</option><option value="3">Over 60</option></select></label>
+<button id="next">Next step</button><button id="play">Pause</button>
+<small>Concept demo with sample values. It does not examine the retina, give a spectacle power or replace an eye doctor. Sudden vision loss, eye pain, flashes or new floaters need a doctor the same day.</small>
+</main>
+<script>
+const tips=["2 hours outdoors daily, breaks during study, yearly eye check.","20-20-20 breaks, screen at arm’s length, check every 1–2 years or sooner if vision changes.","Near focus gets harder: ask about reading glasses, get pressure and retina checks every 1–2 years.","Yearly full exam for cataract, glaucoma and retina changes."];
+const steps=[
+["1. Camera check","The front camera counts blinks and measures screen distance.<br>Sample: 7 blinks a minute, 30 cm away."],
+["2. Vision screening","You read shrinking letters, one eye at a time. The result is “pass” or “see an optometrist”."],
+["3. Strain level","Sample estimate from blinks, distance, screen time and your answers:<br><meter min=0 max=100 low=40 high=70 optimum=10 value=68></meter><br>68 of 100, moderate"],
+["4. Quick refresh","Look 20 feet (6 m) away.<br><b id=c style=font-size:2rem>20</b> seconds<br>Then blink slowly 10 times."],
+["5. Your plan",""]];
+let i=0,on=!matchMedia('(prefers-reduced-motion: reduce)').matches,s=0;
+const $=x=>document.getElementById(x);
+function show(){$('t').textContent=steps[i][0];$('d').innerHTML=i==4?tips[$('age').value]:steps[i][1];$('scan').hidden=i>1;$('eye').classList.toggle('far',i==3);s=0}
+function next(){i=(i+1)%5;show()}
+$('next').onclick=next;$('age').onchange=()=>{i=4;show()};
+$('play').textContent=on?'Pause':'Play';
+$('play').onclick=()=>{on=!on;$('play').textContent=on?'Pause':'Play'};
+setInterval(()=>{if(!on)return;s++;if(i==3){$('c').textContent=Math.max(20-s,0);if(s>=21)next()}else if(s>=6)next()},1000);
+show();
+</script></body></html>
